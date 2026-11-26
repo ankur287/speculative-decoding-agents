@@ -1,4 +1,4 @@
-# Image prompts for "Speculative Decoding Speeds Up Tool Calls. It Slowed Down My Agent."
+# Image prompts for "Speculative Decoding Speeds Up Tool Calls. What About the Whole Agent?"
 
 The header (`figures/header.png`) is drawn with Python by `make_header.py` (not AI), and the five data figures are real plots from the experiments, so leave those as they are. The prompts below are for AI-generated illustrations inside the article: one opening scene (pick one of three options) and two concept illustrations. Image models are bad at rendering text, so both prompts ask for no text. Add any labels yourself afterwards (Figma, Keynote, Excalidraw).
 
