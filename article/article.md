@@ -335,6 +335,8 @@ Send the prompts your agent actually sends, in the order it sends them, once to 
 
 Speculative decoding helps agents when they write structured text. Tool calls, JSON and code ran 1.4 to 1.7 times faster with a 0.6B draft for an 8B target, and the gain held for a second model family, a second engine and temperature 0.7. It hurt when agents re-read long contexts: at 4,000 tokens per step, prefill took 77% of the time, and the extra draft model made each step 6% slower. With the prompt cache on, prefill fell to 23% of a step, and the same draft model made agent episodes 10% faster, on top of the 3.4 times the cache gave by itself. To decide for your own setup, measure the prefill share of your requests and run it through Amdahl's law; the acceptance rate alone does not show it.
 
+The code, prompt sets, raw results and figures are here: https://github.com/ankur287/speculative-decoding-agents
+
 ## References
 
 [1] Y. Leviathan, M. Kalman and Y. Matias, Fast Inference from Transformers via Speculative Decoding (2023), ICML 2023
