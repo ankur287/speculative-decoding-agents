@@ -1,0 +1,147 @@
+===== w4-0137 (230 tokens) =====
+<|start_header_id|>system<|end_header_id|>
+
+Cutting Knowledge Date: December 2023
+Today Date: 26 Nov 2026
+
+<|eot_id|><|start_header_id|>user<|end_header_id|>
+
+Extract the information in the text below into a JSON object that conforms to this JSON Schema. Reply with the JSON object only, no explanation.
+
+JSON Schema:
+{
+  "type": "object",
+  "properties": {
+    "sku": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "price": {
+      "type": "number"
+    },
+    "in_stock": {
+      "type": "boolean"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "sku",
+    "name",
+    "price",
+    "in_stock",
+    "tags"
+  ],
+  "additionalProperties": false
+}
+
+Text:
+Listing: standing desk (SKU P-169527) at $170.35. Currently in stock. Tags: limited-edition.<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+
+
+===== w4-0023 (231 tokens) =====
+<|start_header_id|>system<|end_header_id|>
+
+Cutting Knowledge Date: December 2023
+Today Date: 26 Nov 2026
+
+<|eot_id|><|start_header_id|>user<|end_header_id|>
+
+Extract the information in the text below into a JSON object that conforms to this JSON Schema. Reply with the JSON object only, no explanation.
+
+JSON Schema:
+{
+  "type": "object",
+  "properties": {
+    "sku": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "price": {
+      "type": "number"
+    },
+    "in_stock": {
+      "type": "boolean"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "sku",
+    "name",
+    "price",
+    "in_stock",
+    "tags"
+  ],
+  "additionalProperties": false
+}
+
+Text:
+Listing: smart thermostat (SKU P-372584) at $693.44. Currently in stock. Tags: bestseller, refurbished.<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+
+
+===== w4-0111 (245 tokens) =====
+<|start_header_id|>system<|end_header_id|>
+
+Cutting Knowledge Date: December 2023
+Today Date: 26 Nov 2026
+
+<|eot_id|><|start_header_id|>user<|end_header_id|>
+
+Extract the information in the text below into a JSON object that conforms to this JSON Schema. Reply with the JSON object only, no explanation.
+
+JSON Schema:
+{
+  "type": "object",
+  "properties": {
+    "ticket_id": {
+      "type": "string"
+    },
+    "product": {
+      "type": "string"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "customer_email": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "ticket_id",
+    "product",
+    "severity",
+    "summary",
+    "customer_email"
+  ],
+  "additionalProperties": false
+}
+
+Text:
+Ticket TCK-5881 (low severity): customer farah.rossi@heliosenergy.com reports that DataVault loses settings after the update.<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+
+

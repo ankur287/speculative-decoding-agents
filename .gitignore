@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+data/cache/
+models/
+results/logs/
+results/raw/*.partial
+logs/
+article/*.before_*.md
+.DS_Store

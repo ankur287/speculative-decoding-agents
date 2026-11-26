@@ -1,0 +1,163 @@
+===== w4-0095 (217 tokens) =====
+<|im_start|>user
+Extract the information in the text below into a JSON object that conforms to this JSON Schema. Reply with the JSON object only, no explanation.
+
+JSON Schema:
+{
+  "type": "object",
+  "properties": {
+    "sku": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "price": {
+      "type": "number"
+    },
+    "in_stock": {
+      "type": "boolean"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "sku",
+    "name",
+    "price",
+    "in_stock",
+    "tags"
+  ],
+  "additionalProperties": false
+}
+
+Text:
+Listing: trail backpack (SKU P-158438) at $560.03. Currently in stock. Tags: clearance, wireless, bundle.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+
+
+===== w4-0103 (361 tokens) =====
+<|im_start|>user
+Extract the information in the text below into a JSON object that conforms to this JSON Schema. Reply with the JSON object only, no explanation.
+
+JSON Schema:
+{
+  "type": "object",
+  "properties": {
+    "invoice_id": {
+      "type": "string"
+    },
+    "customer": {
+      "type": "string"
+    },
+    "currency": {
+      "type": "string",
+      "enum": [
+        "USD",
+        "EUR",
+        "GBP",
+        "JPY"
+      ]
+    },
+    "amount": {
+      "type": "number"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "sku",
+          "quantity"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "invoice_id",
+    "customer",
+    "currency",
+    "amount",
+    "due_date",
+    "items"
+  ],
+  "additionalProperties": false
+}
+
+Text:
+Orbit Media was billed 10969.68 EUR on invoice INV-66670 (due 2026-03-16). Line items: 2 x SKU-3115, 14 x SKU-2034, 4 x SKU-2527.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+
+
+===== w4-0004 (225 tokens) =====
+<|im_start|>user
+Extract the information in the text below into a JSON object that conforms to this JSON Schema. Reply with the JSON object only, no explanation.
+
+JSON Schema:
+{
+  "type": "object",
+  "properties": {
+    "passenger": {
+      "type": "string"
+    },
+    "flight_number": {
+      "type": "string"
+    },
+    "origin": {
+      "type": "string"
+    },
+    "destination": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string"
+    },
+    "seat": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "passenger",
+    "flight_number",
+    "origin",
+    "destination",
+    "date",
+    "seat"
+  ],
+  "additionalProperties": false
+}
+
+Text:
+Booking confirmed for Ivan Banerjee: flight EK121 from SEA to NRT on 2026-06-23, seat 14D.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+
+

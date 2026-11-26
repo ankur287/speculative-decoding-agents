@@ -1,0 +1,30 @@
+===== w1-083 (69 tokens) =====
+<|im_start|>user
+Imagine you are writing a blog post comparing two popular smartphone models. Develop an outline for the blog post, including key points and subheadings to effectively compare and contrast the features, performance, and user experience of the two models. Please answer in fewer than 200 words.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+
+
+===== w1-081 (34 tokens) =====
+<|im_start|>user
+Compose an engaging travel blog post about a recent trip to Hawaii, highlighting cultural experiences and must-see attractions.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+
+
+===== w1-085 (34 tokens) =====
+<|im_start|>user
+Describe a vivid and unique character, using strong imagery and creative language. Please answer in fewer than two paragraphs.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+
+

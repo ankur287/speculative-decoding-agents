@@ -1,0 +1,94 @@
+{
+  "n_records_usable": 29790,
+  "w5_prompt_tokens": {
+    "n_steps": 208,
+    "mean": 4085.3846153846152,
+    "median": 4235.5,
+    "min": 2163,
+    "max": 5644
+  },
+  "pair_A_base_tokens": {
+    "W1": {
+      "prompt_mean": 79.975,
+      "output_mean": 329.9
+    },
+    "W2": {
+      "prompt_mean": 166.22560975609755,
+      "output_mean": 205.65853658536585
+    },
+    "W3": {
+      "prompt_mean": 378.65,
+      "output_mean": 40.115
+    },
+    "W4": {
+      "prompt_mean": 251.14,
+      "output_mean": 70.74666666666667
+    },
+    "W5": {
+      "prompt_mean": 4085.3846153846152,
+      "output_mean": 48.19711538461539
+    }
+  },
+  "t07_base_r0_identical_to_greedy": {
+    "W1": {
+      "identical": 5,
+      "n": 80
+    },
+    "W2": {
+      "identical": 84,
+      "n": 164
+    },
+    "W3": {
+      "identical": 196,
+      "n": 200
+    },
+    "W4": {
+      "identical": 114,
+      "n": 150
+    },
+    "W5": {
+      "identical": 123,
+      "n": 208
+    }
+  },
+  "mismatch_probe": {
+    "n_probed": 300,
+    "n_near_tie": 286,
+    "n_not_near_tie": 14,
+    "workloads_probed": {
+      "W1": 300
+    },
+    "not_near_tie_distinct": [
+      [
+        "w1-129",
+        293,
+        0.268,
+        " two"
+      ],
+      [
+        "w1-146",
+        475,
+        2.057,
+        "-------"
+      ]
+    ],
+    "near_tie_gap_median": 0.028980255126953125
+  },
+  "amdahl_abs_error_t0": {
+    "A/llamacpp": {
+      "n_configs": 29,
+      "max": 0.011213727819046282,
+      "mean": 0.0034340788371170186
+    },
+    "A/mlx": {
+      "n_configs": 4,
+      "max": 0.009200048579441233,
+      "mean": 0.003413851054100192
+    },
+    "C/llamacpp": {
+      "n_configs": 5,
+      "max": 0.0032373101103173596,
+      "mean": 0.0015456386552990197
+    }
+  }
+}

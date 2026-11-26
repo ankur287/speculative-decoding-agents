@@ -1,0 +1,36 @@
+# Model pairs. Draft and target MUST share a tokenizer (check with src/tokenizer_check.py).
+# The spec says to pick current releases at build time. The repos below are starting
+# points; replace them with the newest same-generation releases before Phase 0 and
+# pin `revision` to a commit hash. The resolved revision is recorded in each batch's
+# meta.json. Use `path:` instead of repo/file for a local GGUF.
+# Memory budget: target + draft weights + KV cache must stay under ~36 GB.
+
+llamacpp:
+  binary: ["llama-server"]        # or an absolute path to your build, e.g. ["/opt/llama.cpp/build/bin/llama-server"]
+  host: 127.0.0.1
+  port: 8090
+  ctx_size: 32768                 # W5 contexts are long; reduce if memory is tight
+  n_gpu_layers: 99
+  health_timeout_s: 900
+  request_timeout_s: 900
+  extra_args: []                  # added to every llama-server command line
+
+pairs:
+  A:
+    description: "Main pair: Qwen ~8B instruct (4-bit) + smallest same-generation Qwen"
+    target: {repo: Qwen/Qwen3-8B-GGUF, file: Qwen3-8B-Q4_K_M.gguf, revision: main}
+    draft:  {repo: Qwen/Qwen3-0.6B-GGUF, file: Qwen3-0.6B-Q8_0.gguf, revision: main}
+    mlx_target: {repo: mlx-community/Qwen3-8B-4bit, revision: main}
+    mlx_draft:  {repo: mlx-community/Qwen3-0.6B-4bit, revision: main}
+    chat_template_kwargs: {enable_thinking: false}   # agent-style direct answers, no <think> blocks
+
+  B:
+    description: "Bigger target (RQ5): Qwen ~32B instruct (4-bit) + same small draft"
+    target: {repo: Qwen/Qwen3-32B-GGUF, file: Qwen3-32B-Q4_K_M.gguf, revision: main}
+    draft:  {repo: Qwen/Qwen3-0.6B-GGUF, file: Qwen3-0.6B-Q8_0.gguf, revision: main}
+    chat_template_kwargs: {enable_thinking: false}
+
+  C:
+    description: "Second family: Llama 3.1 8B Instruct (4-bit) + Llama 3.2 1B Instruct"
+    target: {repo: bartowski/Meta-Llama-3.1-8B-Instruct-GGUF, file: Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf, revision: main}
+    draft:  {repo: bartowski/Llama-3.2-1B-Instruct-GGUF, file: Llama-3.2-1B-Instruct-Q8_0.gguf, revision: main}

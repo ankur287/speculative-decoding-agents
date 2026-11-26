@@ -1,0 +1,463 @@
+{
+  "config": "DRAFT-4",
+  "cache_hits": [
+    {
+      "config": "BASE",
+      "steps": "all steps",
+      "n_requests": 416,
+      "prompt_tokens_mean": 4085.3846153846152,
+      "processed_tokens_mean": 296.1826923076923,
+      "hit_rate_pooled": 0.9275018828845791,
+      "hit_rate_median": 0.9787421445927755,
+      "cache_n_mean": 3789.201923076923
+    },
+    {
+      "config": "BASE",
+      "steps": "first step",
+      "n_requests": 44,
+      "prompt_tokens_mean": 3659.5,
+      "processed_tokens_mean": 2044.5454545454545,
+      "hit_rate_pooled": 0.4413046988535443,
+      "hit_rate_median": 0.19854000567732943,
+      "cache_n_mean": 1614.9545454545455
+    },
+    {
+      "config": "BASE",
+      "steps": "later steps",
+      "n_requests": 372,
+      "prompt_tokens_mean": 4135.758064516129,
+      "processed_tokens_mean": 89.38709677419355,
+      "hit_rate_pooled": 0.9783867684279903,
+      "hit_rate_median": 0.9797070007573206,
+      "cache_n_mean": 4046.3709677419356
+    },
+    {
+      "config": "DRAFT-4",
+      "steps": "all steps",
+      "n_requests": 416,
+      "prompt_tokens_mean": 4085.3846153846152,
+      "processed_tokens_mean": 308.9182692307692,
+      "hit_rate_pooled": 0.924384532103182,
+      "hit_rate_median": 0.9787421445927755,
+      "cache_n_mean": 3776.466346153846
+    },
+    {
+      "config": "DRAFT-4",
+      "steps": "first step",
+      "n_requests": 44,
+      "prompt_tokens_mean": 3659.5,
+      "processed_tokens_mean": 2164.9545454545455,
+      "hit_rate_pooled": 0.40840154516886307,
+      "hit_rate_median": 0.02179420183379588,
+      "cache_n_mean": 1494.5454545454545
+    },
+    {
+      "config": "DRAFT-4",
+      "steps": "later steps",
+      "n_requests": 372,
+      "prompt_tokens_mean": 4135.758064516129,
+      "processed_tokens_mean": 89.38709677419355,
+      "hit_rate_pooled": 0.9783867684279903,
+      "hit_rate_median": 0.9797070007573206,
+      "cache_n_mean": 4046.3709677419356
+    }
+  ],
+  "uncached": {
+    "step": {
+      "n_steps": 208,
+      "base_step_s_mean": 4.322766159414851,
+      "config_step_s_mean": 4.598531000036298,
+      "step_speedup": 0.9400319709447928,
+      "ci_lo": 0.9318003377002066,
+      "ci_hi": 0.9478909654317349,
+      "share_steps_faster": 0.15384615384615385
+    },
+    "time_split": {
+      "pair": "A",
+      "backend": "llamacpp",
+      "workload": "W5",
+      "temperature": 0.0,
+      "config": "DRAFT-4",
+      "n_prompts": 208,
+      "prefill_s_mean": 3.712725975961538,
+      "decode_s_mean": 0.8398504711538461,
+      "latency_s_mean": 4.598531000036298,
+      "other_s_mean": 0.04595455292091391,
+      "prefill_share": 0.8155219399586372,
+      "base_prefill_share": 0.7738323760594912,
+      "prefill_ratio": 0.8956497148102239,
+      "decode_speedup": 1.157211278532423,
+      "decode_ci_lo": 1.1100164628811031,
+      "decode_ci_hi": 1.2016776038149652,
+      "e2e_speedup": 0.9400319709447928,
+      "e2e_ci_lo": 0.9318003377002066,
+      "e2e_ci_hi": 0.9481028405680378,
+      "amdahl_predicted_e2e": 0.9439020846670805
+    },
+    "time_split_base": {
+      "pair": "A",
+      "backend": "llamacpp",
+      "workload": "W5",
+      "temperature": 0.0,
+      "config": "BASE",
+      "n_prompts": 208,
+      "prefill_s_mean": 3.325301961538462,
+      "decode_s_mean": 0.9718844375,
+      "latency_s_mean": 4.322766159414851,
+      "other_s_mean": 0.025579760376389496,
+      "prefill_share": 0.7738323760594912,
+      "base_prefill_share": 0.7738323760594912,
+      "prefill_ratio": 1.0,
+      "decode_speedup": 1.0,
+      "decode_ci_lo": null,
+      "decode_ci_hi": null,
+      "e2e_speedup": 1.0,
+      "e2e_ci_lo": null,
+      "e2e_ci_hi": null,
+      "amdahl_predicted_e2e": 1.0
+    },
+    "episodes": {
+      "pair": "A",
+      "backend": "llamacpp",
+      "workload": "W5",
+      "temperature": 0.0,
+      "config": "DRAFT-4",
+      "n_episodes": 22,
+      "steps_per_episode_mean": 9.454545454545455,
+      "base_episode_s_mean": 40.86978914355859,
+      "config_episode_s_mean": 43.47702036397955,
+      "episode_speedup": 0.9400319709447928,
+      "ci_lo": 0.9291003225588611,
+      "ci_hi": 0.9516509294672727,
+      "share_episodes_faster": 0.09090909090909091,
+      "saved_s_per_episode_mean": -2.607231220420958
+    },
+    "prefill_check": {
+      "base_prefill_ms_mean": 3326.529310897436,
+      "config_prefill_ms_mean": 3712.753745192308,
+      "config_over_base_prefill": 1.1161043232144785,
+      "base_ms_per_processed_token": 0.8142511964162428,
+      "config_ms_per_processed_token": 0.9087892805027303
+    }
+  },
+  "cached": {
+    "step": {
+      "n_steps": 208,
+      "base_step_s_mean": 1.2869521754697557,
+      "config_step_s_mean": 1.1674421739824958,
+      "step_speedup": 1.1023690972886266,
+      "ci_lo": 1.0601352795272403,
+      "ci_hi": 1.144303410288827,
+      "share_steps_faster": 0.7548076923076923
+    },
+    "time_split": {
+      "pair": "A",
+      "backend": "llamacpp",
+      "workload": "W5",
+      "temperature": 0.0,
+      "config": "DRAFT-4",
+      "n_prompts": 208,
+      "prefill_s_mean": 0.3294611081730769,
+      "decode_s_mean": 0.8241577235576923,
+      "latency_s_mean": 1.1674421739824958,
+      "other_s_mean": 0.013823342251726574,
+      "prefill_share": 0.2855892250638695,
+      "base_prefill_share": 0.2326551650656121,
+      "prefill_ratio": 0.9044853994198466,
+      "decode_speedup": 1.1925408327644809,
+      "decode_ci_lo": 1.1436825351650228,
+      "decode_ci_hi": 1.239541550999264,
+      "e2e_speedup": 1.1023690972886266,
+      "e2e_ci_lo": 1.0638182595215226,
+      "e2e_ci_hi": 1.1467772317066325,
+      "amdahl_predicted_e2e": 1.11027530478015
+    },
+    "time_split_base": {
+      "pair": "A",
+      "backend": "llamacpp",
+      "workload": "W5",
+      "temperature": 0.0,
+      "config": "BASE",
+      "n_prompts": 208,
+      "prefill_s_mean": 0.29799276201923075,
+      "decode_s_mean": 0.9828417379807692,
+      "latency_s_mean": 1.2869521754697557,
+      "other_s_mean": 0.0061176754697556185,
+      "prefill_share": 0.2326551650656121,
+      "base_prefill_share": 0.2326551650656121,
+      "prefill_ratio": 1.0,
+      "decode_speedup": 1.0,
+      "decode_ci_lo": null,
+      "decode_ci_hi": null,
+      "e2e_speedup": 1.0,
+      "e2e_ci_lo": null,
+      "e2e_ci_hi": null,
+      "amdahl_predicted_e2e": 1.0
+    },
+    "episodes": {
+      "pair": "A",
+      "backend": "llamacpp",
+      "workload": "W5",
+      "temperature": 0.0,
+      "config": "DRAFT-4",
+      "n_episodes": 22,
+      "steps_per_episode_mean": 9.454545454545455,
+      "base_episode_s_mean": 12.167547840804962,
+      "config_episode_s_mean": 11.037635099470869,
+      "episode_speedup": 1.1023690972886266,
+      "ci_lo": 1.0551596565950114,
+      "ci_hi": 1.1431602489808712,
+      "share_episodes_faster": 0.8181818181818182,
+      "saved_s_per_episode_mean": 1.1299127413340928
+    },
+    "prefill_check": {
+      "base_prefill_ms_mean": 297.9927620192308,
+      "config_prefill_ms_mean": 329.4611081730769,
+      "config_over_base_prefill": 1.105601041919989,
+      "base_ms_per_processed_token": 1.0061113284420347,
+      "config_ms_per_processed_token": 1.0664992685394126
+    }
+  },
+  "cache_effect": {
+    "BASE cached vs BASE uncached": {
+      "n_steps": 208,
+      "speedup": 3.358917481014382,
+      "ci_lo": 3.103986612311777,
+      "ci_hi": 3.64243670275287
+    },
+    "DRAFT-4 cached vs DRAFT-4 uncached": {
+      "n_steps": 208,
+      "speedup": 3.938979679266964,
+      "ci_lo": 3.5882035771218757,
+      "ci_hi": 4.364669202607738
+    },
+    "DRAFT-4 cached vs BASE uncached": {
+      "n_steps": 208,
+      "speedup": 3.702766831412812,
+      "ci_lo": 3.37702467717847,
+      "ci_hi": 4.1071316299131615
+    }
+  },
+  "per_episode": [
+    {
+      "episode_id": "multi_turn_base_1",
+      "n_steps": 8,
+      "uncached_base_s": 23.5891602919437,
+      "uncached_config_s": 24.468826417345554,
+      "uncached_speedup": 0.9640495171121786,
+      "cached_base_s": 8.42907781433314,
+      "cached_config_s": 7.407554437872022,
+      "cached_speedup": 1.1379029185716754
+    },
+    {
+      "episode_id": "multi_turn_base_131",
+      "n_steps": 14,
+      "uncached_base_s": 55.60355633497238,
+      "uncached_config_s": 58.11449874937534,
+      "uncached_speedup": 0.9567931846881851,
+      "cached_base_s": 19.352522355969995,
+      "cached_config_s": 17.081556292017922,
+      "cached_speedup": 1.1329484284176892
+    },
+    {
+      "episode_id": "multi_turn_base_142",
+      "n_steps": 10,
+      "uncached_base_s": 28.552175790071487,
+      "uncached_config_s": 28.531742374412715,
+      "uncached_speedup": 1.000716164312387,
+      "cached_base_s": 11.939849582267925,
+      "cached_config_s": 9.92520243814215,
+      "cached_speedup": 1.2029829775948515
+    },
+    {
+      "episode_id": "multi_turn_base_152",
+      "n_steps": 6,
+      "uncached_base_s": 28.994326875079423,
+      "uncached_config_s": 31.437929417937994,
+      "uncached_speedup": 0.9222721537931728,
+      "cached_base_s": 11.374259542440996,
+      "cached_config_s": 11.5083892501425,
+      "cached_speedup": 0.9883450494429667
+    },
+    {
+      "episode_id": "multi_turn_base_154",
+      "n_steps": 11,
+      "uncached_base_s": 51.72803249862045,
+      "uncached_config_s": 54.147301082499325,
+      "uncached_speedup": 0.9553206062811357,
+      "cached_base_s": 16.939447874436155,
+      "cached_config_s": 14.724402083549649,
+      "cached_speedup": 1.1504336663939103
+    },
+    {
+      "episode_id": "multi_turn_base_159",
+      "n_steps": 8,
+      "uncached_base_s": 31.630772293545306,
+      "uncached_config_s": 31.153566040098667,
+      "uncached_speedup": 1.0153178693197566,
+      "cached_base_s": 13.319369979668409,
+      "cached_config_s": 10.611850562272593,
+      "cached_speedup": 1.255141118083742
+    },
+    {
+      "episode_id": "multi_turn_base_160",
+      "n_steps": 6,
+      "uncached_base_s": 27.220797000452876,
+      "uncached_config_s": 29.066656833980232,
+      "uncached_speedup": 0.9364956264468137,
+      "cached_base_s": 6.532403270946816,
+      "cached_config_s": 5.732067374512553,
+      "cached_speedup": 1.139624300299213
+    },
+    {
+      "episode_id": "multi_turn_base_166",
+      "n_steps": 10,
+      "uncached_base_s": 45.22537508280948,
+      "uncached_config_s": 48.38759883213788,
+      "uncached_speedup": 0.9346480539301295,
+      "cached_base_s": 11.449672583024949,
+      "cached_config_s": 9.935925875557587,
+      "cached_speedup": 1.1523508454497617
+    },
+    {
+      "episode_id": "multi_turn_base_178",
+      "n_steps": 11,
+      "uncached_base_s": 57.47760183317587,
+      "uncached_config_s": 61.169249376282096,
+      "uncached_speedup": 0.9396486374976242,
+      "cached_base_s": 15.91469675092958,
+      "cached_config_s": 13.78448941768147,
+      "cached_speedup": 1.1545365423920364
+    },
+    {
+      "episode_id": "multi_turn_base_181",
+      "n_steps": 12,
+      "uncached_base_s": 64.17939628940076,
+      "uncached_config_s": 67.55938712367788,
+      "uncached_speedup": 0.9499700785016073,
+      "cached_base_s": 18.956636416492984,
+      "cached_config_s": 16.022110166726634,
+      "cached_speedup": 1.1831547916741034
+    },
+    {
+      "episode_id": "multi_turn_base_186",
+      "n_steps": 13,
+      "uncached_base_s": 69.04237433243543,
+      "uncached_config_s": 74.96198329282925,
+      "uncached_speedup": 0.9210318524088452,
+      "cached_base_s": 18.322033394826576,
+      "cached_config_s": 16.813570270547643,
+      "cached_speedup": 1.0897170023978375
+    },
+    {
+      "episode_id": "multi_turn_base_19",
+      "n_steps": 6,
+      "uncached_base_s": 22.91409299802035,
+      "uncached_config_s": 24.23132483335212,
+      "uncached_speedup": 0.9456392977110882,
+      "cached_base_s": 8.435811020201072,
+      "cached_config_s": 7.90871298010461,
+      "cached_speedup": 1.0666477644874008
+    },
+    {
+      "episode_id": "multi_turn_base_191",
+      "n_steps": 10,
+      "uncached_base_s": 36.76796233188361,
+      "uncached_config_s": 37.642054833471775,
+      "uncached_speedup": 0.9767788314039936,
+      "cached_base_s": 10.922467895084992,
+      "cached_config_s": 8.705606979783624,
+      "cached_speedup": 1.2546474841386037
+    },
+    {
+      "episode_id": "multi_turn_base_195",
+      "n_steps": 12,
+      "uncached_base_s": 61.70502141583711,
+      "uncached_config_s": 67.1278325021267,
+      "uncached_speedup": 0.9192166515116098,
+      "cached_base_s": 12.686384020140395,
+      "cached_config_s": 11.178422353230417,
+      "cached_speedup": 1.1348993283004911
+    },
+    {
+      "episode_id": "multi_turn_base_20",
+      "n_steps": 9,
+      "uncached_base_s": 39.79255712637678,
+      "uncached_config_s": 43.06639979360625,
+      "uncached_speedup": 0.9239815103440452,
+      "cached_base_s": 8.723213169258088,
+      "cached_config_s": 7.847731437301263,
+      "cached_speedup": 1.1115585744684826
+    },
+    {
+      "episode_id": "multi_turn_base_60",
+      "n_steps": 10,
+      "uncached_base_s": 43.37956633232534,
+      "uncached_config_s": 49.18003416620195,
+      "uncached_speedup": 0.8820564496910644,
+      "cached_base_s": 12.206717916065827,
+      "cached_config_s": 13.958565020235255,
+      "cached_speedup": 0.8744966189841266
+    },
+    {
+      "episode_id": "multi_turn_base_64",
+      "n_steps": 4,
+      "uncached_base_s": 12.251465499401093,
+      "uncached_config_s": 12.586591958068311,
+      "uncached_speedup": 0.9733743288267643,
+      "cached_base_s": 3.7341662915423512,
+      "cached_config_s": 5.36255812458694,
+      "cached_speedup": 0.696340478702034
+    },
+    {
+      "episode_id": "multi_turn_base_85",
+      "n_steps": 4,
+      "uncached_base_s": 11.724640124943107,
+      "uncached_config_s": 12.929575374815613,
+      "uncached_speedup": 0.9068078250876287,
+      "cached_base_s": 3.0774605826009065,
+      "cached_config_s": 3.1853876456152648,
+      "cached_speedup": 0.9661180757190034
+    },
+    {
+      "episode_id": "multi_turn_base_88",
+      "n_steps": 10,
+      "uncached_base_s": 53.58958041621372,
+      "uncached_config_s": 57.63582512596622,
+      "uncached_speedup": 0.9297963601473699,
+      "cached_base_s": 16.917780519695953,
+      "cached_config_s": 16.150439477758482,
+      "cached_speedup": 1.047512084299267
+    },
+    {
+      "episode_id": "multi_turn_base_9",
+      "n_steps": 15,
+      "uncached_base_s": 53.7342800819315,
+      "uncached_config_s": 55.38884733337909,
+      "uncached_speedup": 0.9701281515845791,
+      "cached_base_s": 19.105878833215684,
+      "cached_config_s": 16.198520414996892,
+      "cached_speedup": 1.1794829616368607
+    },
+    {
+      "episode_id": "multi_turn_base_97",
+      "n_steps": 13,
+      "uncached_base_s": 52.45504670869559,
+      "uncached_config_s": 57.342999836429954,
+      "uncached_speedup": 0.9147593753086309,
+      "cached_base_s": 13.297629226231948,
+      "cached_config_s": 12.911029502516612,
+      "cached_speedup": 1.029943369244101
+    },
+    {
+      "episode_id": "multi_turn_base_98",
+      "n_steps": 6,
+      "uncached_base_s": 27.57757950015366,
+      "uncached_config_s": 30.36422270955518,
+      "uncached_speedup": 0.9082260976657702,
+      "cached_base_s": 6.048573458334431,
+      "cached_config_s": 5.873880083207041,
+      "cached_speedup": 1.029740711872349
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+[project]
+name = "spec-decode-agents"
+version = "0.1.0"
+description = "Does speculative decoding speed up agent outputs on Apple Silicon?"
+requires-python = ">=3.10,<3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "integration: starts the fake llama-server subprocess (no real models needed)",
+]

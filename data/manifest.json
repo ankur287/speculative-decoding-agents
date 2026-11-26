@@ -1,0 +1,128 @@
+{
+  "W1": {
+    "count": 80,
+    "file": "w1.jsonl",
+    "lengths": {
+      "count": 80,
+      "n_messages": {
+        "count": 80,
+        "max": 1,
+        "mean": 1.0,
+        "median": 1,
+        "min": 1,
+        "p90": 1
+      },
+      "prompt_chars": {
+        "count": 80,
+        "max": 1642,
+        "mean": 299.5,
+        "median": 186,
+        "min": 38,
+        "p90": 684
+      }
+    },
+    "sha256": "119565adbab82227089cefdb44c8d7e2cf04dc0a0ec233634c82e7d4e2a944f7",
+    "source": "https://raw.githubusercontent.com/lm-sys/FastChat/main/fastchat/llm_judge/data/mt_bench/question.jsonl"
+  },
+  "W2": {
+    "count": 164,
+    "file": "w2.jsonl",
+    "lengths": {
+      "count": 164,
+      "n_messages": {
+        "count": 164,
+        "max": 1,
+        "mean": 1.0,
+        "median": 1,
+        "min": 1,
+        "p90": 1
+      },
+      "prompt_chars": {
+        "count": 164,
+        "max": 1474,
+        "mean": 564.6,
+        "median": 510,
+        "min": 229,
+        "p90": 889
+      }
+    },
+    "sha256": "b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef",
+    "source": "https://raw.githubusercontent.com/openai/human-eval/master/data/HumanEval.jsonl.gz"
+  },
+  "W3": {
+    "count": 200,
+    "file": "w3.jsonl",
+    "lengths": {
+      "count": 200,
+      "n_messages": {
+        "count": 200,
+        "max": 1,
+        "mean": 1.0,
+        "median": 1,
+        "min": 1,
+        "p90": 1
+      },
+      "prompt_chars": {
+        "count": 200,
+        "max": 2757,
+        "mean": 1133.2,
+        "median": 885,
+        "min": 385,
+        "p90": 2031
+      }
+    },
+    "seed": 20261103,
+    "sha256": [
+      "82dd63ba502eb2520c6b5d1d9a5c4b590e03ff261565175561f6228a367d1991",
+      "aef168155ebd74b7ac2401198b201343bc7d16d7a3d7e0d4e6d8ee82c6969b2a"
+    ],
+    "source": [
+      "BFCL_v4_simple_python.json",
+      "BFCL_v4_multiple.json"
+    ]
+  },
+  "W4": {
+    "count": 150,
+    "file": "w4.jsonl",
+    "lengths": {
+      "count": 150,
+      "n_messages": {
+        "count": 150,
+        "max": 1,
+        "mean": 1.0,
+        "median": 1,
+        "min": 1,
+        "p90": 1
+      },
+      "prompt_chars": {
+        "count": 150,
+        "max": 1208,
+        "mean": 834.6,
+        "median": 736,
+        "min": 660,
+        "p90": 1175
+      }
+    },
+    "seed": 20261103,
+    "source": "synthetic"
+  },
+  "W5": {
+    "context_tokens": {
+      "count": 208,
+      "max": 5644,
+      "mean": 4085.4,
+      "median": 4245,
+      "min": 2163,
+      "p90": 5064
+    },
+    "count": 208,
+    "file": "w5.jsonl",
+    "n_episodes": 22,
+    "n_steps_total": 1616,
+    "n_trajectories": 200,
+    "pair": "A",
+    "sample": "episodes",
+    "seed": 20261103,
+    "source": "BFCL_v4_multi_turn_base.json"
+  }
+}

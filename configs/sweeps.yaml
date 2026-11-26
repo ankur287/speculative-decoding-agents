@@ -1,0 +1,71 @@
+# Configurations and sweeps.
+#
+# Config names are parsed automatically:
+#   BASE, MLX-BASE, DRAFT-<k>, MLX-DRAFT-<k>, NGRAM-<mode>, DRAFT-<k>+NGRAM-<mode>
+# NGRAM-simple -> --spec-type ngram-simple, NGRAM-mod -> --spec-type ngram-mod.
+# A mode that is not listed in `llama-server --help` is skipped (logged to
+# results/raw/_skipped.jsonl). It is never guessed.
+#
+# "@best_k:N" expands to the N best DRAFT-k configs measured on pair A
+# (needs phase2 results). "@best_k_mlx:N" expands to MLX-DRAFT-k for the same k.
+
+defaults:
+  repeats: 3
+  seed: 20261103
+  temperatures: [0.0]
+  warmup: true
+
+# Explicit configs override name parsing, e.g. to pass extra flags you have
+# confirmed in --help:
+#   DRAFT-4-pmin0: {kind: draft, k: 4, extra_args: ["--draft-p-min", "0"]}
+configs: {}
+
+sweeps:
+  phase0:              # smoke test
+    pairs: [A]
+    workloads: {W1: 5, W3: 5}
+    configs: [BASE, DRAFT-4]
+    repeats: 1
+
+  phase2:              # main sweep: answers RQ1-RQ3
+    pairs: [A]
+    workloads: [W1, W2, W3, W4, W5]
+    configs: [BASE, DRAFT-2, DRAFT-4, DRAFT-8, DRAFT-16]
+    repeats: 3
+
+  phase2_sampled:      # secondary: how much acceptance falls at temperature 0.7
+    pairs: [A]
+    workloads: [W1, W2, W3, W4, W5]
+    configs: [BASE, "@best_k:2"]
+    temperatures: [0.7]
+    repeats: 3
+
+  phase3:              # n-gram and combined modes (RQ4, stretch)
+    pairs: [A]
+    workloads: [W3, W4, W5]
+    # Set the DRAFT-k part to the best k from phase 2 before running.
+    configs: [BASE, NGRAM-simple, NGRAM-mod, DRAFT-4+NGRAM-mod]
+    repeats: 3
+
+  phase4:              # second model family (RQ5): Llama 3.1-8B + Llama 3.2-1B. 32B (pair B) skipped for the TDS article.
+    # Add B to pairs to test a bigger target (~4x slower per request).
+    pairs: [C]
+    workloads: [W1, W2, W3, W4, W5]
+    configs: [BASE, DRAFT-4]
+    repeats: 2
+
+  phase5:              # MLX (RQ6) - trimmed: per-token structure-vs-value analysis needs W3/W4; W1/W2 as contrast
+    pairs: [A]
+    workloads: [W1, W2, W3, W4]
+    configs: [MLX-BASE, MLX-DRAFT-4]
+    repeats: 2
+
+  phase6_cache:        # follow-up: does a prompt cache rescue W5? KV prefix reused across agent steps
+    pairs: [A]
+    workloads: [W5]
+    configs: [BASE, DRAFT-4]
+    repeats: 2
+    cache_prompt: true   # requests send cache_prompt: true (all other sweeps send false)
+    ordered: true        # steps run episode by episode, in step order, on one server per batch
+    tag: cache           # batch ids end in __cache, so they never collide with phase2
+    out_dir: results/raw_cache   # kept apart from results/raw; analysis.cache_followup reads both

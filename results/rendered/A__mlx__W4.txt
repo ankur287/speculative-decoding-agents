@@ -1,0 +1,151 @@
+===== w4-0010 (224 tokens) =====
+<|im_start|>user
+Extract the information in the text below into a JSON object that conforms to this JSON Schema. Reply with the JSON object only, no explanation.
+
+JSON Schema:
+{
+  "type": "object",
+  "properties": {
+    "passenger": {
+      "type": "string"
+    },
+    "flight_number": {
+      "type": "string"
+    },
+    "origin": {
+      "type": "string"
+    },
+    "destination": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string"
+    },
+    "seat": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "passenger",
+    "flight_number",
+    "origin",
+    "destination",
+    "date",
+    "seat"
+  ],
+  "additionalProperties": false
+}
+
+Text:
+Victor Banerjee is flying SYD->DXB on LH381 (2026-07-08). Seat assignment: 35E.<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+
+
+===== w4-0026 (275 tokens) =====
+<|im_start|>user
+Extract the information in the text below into a JSON object that conforms to this JSON Schema. Reply with the JSON object only, no explanation.
+
+JSON Schema:
+{
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "start_time": {
+      "type": "string",
+      "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+    },
+    "duration_minutes": {
+      "type": "integer"
+    },
+    "location": {
+      "type": "string"
+    },
+    "attendees": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "title",
+    "date",
+    "start_time",
+    "duration_minutes",
+    "location",
+    "attendees"
+  ],
+  "additionalProperties": false
+}
+
+Text:
+Calendar: budget kickoff | 2026-08-10 08:15 | 60 min | Toronto | with Elena Andersen, Elena Dubois, Bilal Costa<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+
+
+===== w4-0080 (278 tokens) =====
+<|im_start|>user
+Extract the information in the text below into a JSON object that conforms to this JSON Schema. Reply with the JSON object only, no explanation.
+
+JSON Schema:
+{
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "start_time": {
+      "type": "string",
+      "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+    },
+    "duration_minutes": {
+      "type": "integer"
+    },
+    "location": {
+      "type": "string"
+    },
+    "attendees": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "title",
+    "date",
+    "start_time",
+    "duration_minutes",
+    "location",
+    "attendees"
+  ],
+  "additionalProperties": false
+}
+
+Text:
+Calendar: hiring committee | 2026-10-25 13:45 | 45 min | Lisbon | with Diego Banerjee, Elena Dubois, Elena Banerjee<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+
+

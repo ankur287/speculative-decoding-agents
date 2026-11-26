@@ -1,0 +1,91 @@
+===== w2-156 (150 tokens) =====
+<|start_header_id|>system<|end_header_id|>
+
+Cutting Knowledge Date: December 2023
+Today Date: 26 Nov 2026
+
+<|eot_id|><|start_header_id|>user<|end_header_id|>
+
+Complete the following Python function. Return the complete function in a single Python code block.
+
+```python
+
+def int_to_mini_roman(number):
+    """
+    Given a positive integer, obtain its roman numeral equivalent as a string,
+    and return it in lowercase.
+    Restrictions: 1 <= num <= 1000
+
+    Examples:
+    >>> int_to_mini_roman(19) == 'xix'
+    >>> int_to_mini_roman(152) == 'clii'
+    >>> int_to_mini_roman(426) == 'cdxxvi'
+    """
+```<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+
+
+===== w2-056 (141 tokens) =====
+<|start_header_id|>system<|end_header_id|>
+
+Cutting Knowledge Date: December 2023
+Today Date: 26 Nov 2026
+
+<|eot_id|><|start_header_id|>user<|end_header_id|>
+
+Complete the following Python function. Return the complete function in a single Python code block.
+
+```python
+
+
+def correct_bracketing(brackets: str):
+    """ brackets is a string of "<" and ">".
+    return True if every opening bracket has a corresponding closing bracket.
+
+    >>> correct_bracketing("<")
+    False
+    >>> correct_bracketing("<>")
+    True
+    >>> correct_bracketing("<<><>>")
+    True
+    >>> correct_bracketing("><<>")
+    False
+    """
+```<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+
+
+===== w2-031 (148 tokens) =====
+<|start_header_id|>system<|end_header_id|>
+
+Cutting Knowledge Date: December 2023
+Today Date: 26 Nov 2026
+
+<|eot_id|><|start_header_id|>user<|end_header_id|>
+
+Complete the following Python function. Return the complete function in a single Python code block.
+
+```python
+
+
+def is_prime(n):
+    """Return true if a given number is prime, and false otherwise.
+    >>> is_prime(6)
+    False
+    >>> is_prime(101)
+    True
+    >>> is_prime(11)
+    True
+    >>> is_prime(13441)
+    True
+    >>> is_prime(61)
+    True
+    >>> is_prime(4)
+    False
+    >>> is_prime(1)
+    False
+    """
+```<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+
+

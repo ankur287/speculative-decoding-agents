@@ -1,0 +1,165 @@
+===== w3-simple_python_43 (312 tokens) =====
+<|start_header_id|>system<|end_header_id|>
+
+Environment: ipython
+Cutting Knowledge Date: December 2023
+Today Date: 26 Nov 2026
+
+<|eot_id|><|start_header_id|>user<|end_header_id|>
+
+Given the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.
+
+Respond in the format {"name": function name, "parameters": dictionary of argument name and its value}.Do not use variables.
+
+{
+    "type": "function",
+    "function": {
+        "name": "calculate_magnetic_field_strength",
+        "description": "Calculate the magnetic field strength at a point a certain distance away from a long wire carrying a current.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "current": {
+                    "type": "integer",
+                    "description": "The current flowing through the wire in Amperes."
+                },
+                "distance": {
+                    "type": "integer",
+                    "description": "The perpendicular distance from the wire to the point where the magnetic field is being calculated."
+                },
+                "permeability": {
+                    "type": "number",
+                    "description": "The permeability of the medium. Default is 12.57e-7 (Vacuum Permeability)."
+                }
+            },
+            "required": [
+                "current",
+                "distance"
+            ]
+        }
+    }
+}
+
+Calculate the magnetic field strength 10 meters away from a long wire carrying a current of 20 Amperes.<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+
+
+===== w3-simple_python_260 (465 tokens) =====
+<|start_header_id|>system<|end_header_id|>
+
+Environment: ipython
+Cutting Knowledge Date: December 2023
+Today Date: 26 Nov 2026
+
+<|eot_id|><|start_header_id|>user<|end_header_id|>
+
+Given the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.
+
+Respond in the format {"name": function name, "parameters": dictionary of argument name and its value}.Do not use variables.
+
+{
+    "type": "function",
+    "function": {
+        "name": "paint_requirement_calculate",
+        "description": "Calculate the amount of paint required to paint a given area. Account for coverage efficiency of the paint and exclusions (like windows).",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "area": {
+                    "type": "object",
+                    "properties": {
+                        "width": {
+                            "type": "integer",
+                            "description": "The width of the area to be painted in feet."
+                        },
+                        "height": {
+                            "type": "integer",
+                            "description": "The height of the area to be painted in feet."
+                        }
+                    },
+                    "description": "The area to be painted."
+                },
+                "paint_coverage": {
+                    "type": "integer",
+                    "description": "Coverage area per gallon of the paint in square feet.",
+                    "default": 350
+                },
+                "exclusion": {
+                    "type": "object",
+                    "properties": {
+                        "type": {
+                            "type": "string",
+                            "description": "The type of the exclusion e.g window, door etc."
+                        },
+                        "area": {
+                            "type": "integer",
+                            "description": "The area of the exclusion in square feet."
+                        }
+                    },
+                    "description": "Area not to be painted. Default to not use any exclusion if not specified."
+                }
+            },
+            "required": [
+                "area",
+                "paint_coverage"
+            ]
+        }
+    }
+}
+
+Calculate how many gallons of paint is required to paint a wall with width of 20ft and height of 12ft, assuming 1 gallon covers approximately 350 sq.ft. Don't include window area of 15 sq.ft.<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+
+
+===== w3-simple_python_373 (329 tokens) =====
+<|start_header_id|>system<|end_header_id|>
+
+Environment: ipython
+Cutting Knowledge Date: December 2023
+Today Date: 26 Nov 2026
+
+<|eot_id|><|start_header_id|>user<|end_header_id|>
+
+Given the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.
+
+Respond in the format {"name": function name, "parameters": dictionary of argument name and its value}.Do not use variables.
+
+{
+    "type": "function",
+    "function": {
+        "name": "walmart_purchase",
+        "description": "Retrieve information of items from Walmart including stock availability.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "loc": {
+                    "type": "string",
+                    "description": "Location of the nearest Walmart."
+                },
+                "product_list": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Items to be purchased listed in an array."
+                },
+                "pack_size": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    },
+                    "description": "Size of the product pack if applicable. The size of the array should be equal to product_list. Default is not use it if not specified."
+                }
+            },
+            "required": [
+                "loc",
+                "product_list"
+            ]
+        }
+    }
+}
+
+I want to buy apples, rice, and 12 pack of bottled water from a Walmart near San Jose. Show me the product information and stock availability.<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+
+

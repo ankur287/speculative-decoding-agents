@@ -1,0 +1,50 @@
+# Progress log
+- 2026-11-24 15:13 started: running tests
+- 2026-11-24 15:14 pytest: 116 passed. Installing bfcl-eval, mlx-lm; downloading pair A models
+- 2026-11-24 15:16 PLAN CHANGE (user): full spec, all phases/pairs, full prompt counts, 3 repeats. Downloading pairs B, C too.
+- 2026-11-24 15:17 PLAN CHANGE (user): finish code+tests, data, models, Phase 0, ETA; then launch detached run_all.sh and stop. Article/follow-ups later.
+- 2026-11-24 15:26 code changes done (cross-platform host/thermal/keep-awake, machine label, time split, episode time, MLX token classes, draft-simple explicit); pytest 136 passed. W1-W4 built (80/164/200/150). bfcl-eval 2026.3.23, mlx-lm 0.32.2. run_all.sh written. Downloads are network-bound (~2.4 MB/s): Qwen3-8B Q4 ETA ~30 min, then MLX pair A, then Qwen3-32B (~2-3 h, needed only for phase4).
+- 2026-11-24 15:47 pair A GGUFs downloaded; running Phase 0
+- 2026-11-24 15:49 PHASE 0: speculation works (draft-simple via --spec-type; draft_n captured, pooled acceptance 0.392 on 5 W1 + 5 W3). Latency recorded for all 20. Output match: 7/10 match; 3 W1 mismatches (first diff at tokens 135-199). Investigated: at each divergence the target's own top-2 tokens are a near-tie (logprob gaps 0.05-0.08), and re-running BASE on prompt+prefix as ONE batch picks the DRAFT run's token. So mismatches = batch-shape floating-point nondeterminism in the target (1-token decode vs multi-token verify), not a speculation bug. Script: src/probe_mismatch.py (runs automatically after verify in run_all.sh). Treating Phase 0 as passed with this documented caveat.
+- Phase 0 speed (pair A, 8B Q4 + 0.6B Q8): W1 chat BASE 4.95 s mean (257 tok, 53 tok/s) vs DRAFT-4 5.01 s (~1.0x); W3 tool call BASE 1.11 s vs DRAFT-4 0.86 s (~1.29x, gen 55 -> 95 tok/s). Early sign: tool calls win, chat does not.
+- FULL-RUN ETA (estimates from Phase 0 speeds; W2/W4/W5 lengths guessed): W5 build ~1-2 h; phase2 ~11 h (75 batches, ~43 min per config-repeat); phase3 ~4 h; phase2_sampled ~6.5 h; phase4 ~32 h (pair B 32B ~25 h, pair C ~6.5 h); phase5 MLX ~7 h; analysis <15 min. TOTAL ~60-65 h (~2.5-3 days). Qwen3-32B (~20 GB) still downloading at ~2.4 MB/s; it is needed only at phase4 (~1 day from now).
+- 2026-11-24 15:49:38 run_all: chain started, pid 96983
+- 2026-11-24 15:49:38 run_all: START build W5
+- 2026-11-24 15:50 LAUNCHED run_all.sh detached, PID 96983 (log: results/logs/run_all.log). W5 build producing real BFCL trajectories (first episode multi_turn_base_0: 19 steps, tool calls executed). Check progress: tail PROGRESS.md / results/logs/run_all.log; ls results/raw | wc -l. Resume after any failure: nohup ./run_all.sh &. Article + hypothesis follow-ups deferred to a later session.
+- 2026-11-24 15:51:24 run_all: FAILED/PARTIAL build W5 (exit 1, 1 min) - see results/logs/run_all.log; re-run run_all.sh to resume
+- 2026-11-24 15:51:24 run_all: START phase2
+- 2026-11-24 15:56 STOPPED by user (laptop heat; resume at night with: nohup ./run_all.sh &). Fixed 2 bugs: (1) build_w5 crashed when llama-server rejected a malformed tool call (HTTP 500) -> episode now ends as 'aborted', step kept; (2) phase0 5-prompt batches shared ids with phase2 and counted as done -> is_done now checks n_prompts; phase0 results moved to results/phase0. 138 tests pass. Kept: 1 valid phase2 batch (A__W3__DRAFT-16 r1), 8 W5 episodes. 32B download still running (network only).
+- 2026-11-24 23:22:41 run_all: chain started, pid 226
+- 2026-11-24 23:22:41 run_all: START build W5
+- 2026-11-24 23:52:21 run_all: DONE build W5 (29 min)
+- 2026-11-24 23:52:21 run_all: START phase2
+- 2026-11-25 09:58:02 run_all: DONE phase2 (605 min)
+- 2026-11-25 09:58:03 run_all: phase3 uses best k from phase2: DRAFT-4
+- 2026-11-25 09:58:03 run_all: START phase3
+- 2026-11-25 11:03 STOPPED by user during phase3 (resume tonight: nohup ./run_all.sh &)
+- 2026-11-25 19:57:45 run_all: chain started, pid 24349
+- 2026-11-25 19:57:45 run_all: START phase2
+- 2026-11-25 19:57:45 run_all: DONE phase2 (0 min)
+- 2026-11-25 19:57:46 run_all: phase3 uses best k from phase2: DRAFT-4
+- 2026-11-25 19:57:46 run_all: START phase3
+- 2026-11-25 22:18:10 run_all: DONE phase3 (140 min)
+- 2026-11-25 22:18:10 run_all: START phase2_sampled
+- 2026-11-25 23:22 SCOPE (user: TDS article, not paper): phase4 (32B, Llama) skipped via pairs: []; phase5 MLX trimmed to W1-W4, MLX-BASE + MLX-DRAFT-4, 2 repeats (16 batches). run_all.sh untouched (it is running).
+- 2026-11-25 23:23 SCOPE: phase4 = Llama pair C only (W1-W5, BASE + DRAFT-4, 2 repeats, 20 batches); 32B still skipped.
+- 2026-11-26 04:03:44 run_all: DONE phase2_sampled (345 min)
+- 2026-11-26 04:03:44 run_all: START phase4
+- 2026-11-26 06:50:58 run_all: DONE phase4 (167 min)
+- 2026-11-26 06:50:58 run_all: START phase5 (MLX)
+- 2026-11-26 08:05:49 run_all: DONE phase5 (MLX) (74 min)
+- 2026-11-26 08:05:49 run_all: START verify_match
+- 2026-11-26 08:05:50 run_all: DONE verify_match (0 min)
+- 2026-11-26 08:05:50 run_all: START probe_mismatch (pair A)
+- 2026-11-26 08:06:49 run_all: DONE probe_mismatch (pair A) (0 min)
+- 2026-11-26 08:06:49 run_all: START analysis.stats
+- 2026-11-26 08:06:51 run_all: DONE analysis.stats (0 min)
+- 2026-11-26 08:06:51 run_all: START analysis.plots
+- 2026-11-26 08:06:54 run_all: DONE analysis.plots (0 min)
+- 2026-11-26 08:06:54 run_all: chain finished
+- 2026-11-26 09:42 FOLLOW-UP phase6_cache (user-approved): pair A, W5, BASE + DRAFT-4, 2 repeats, cache_prompt: true, episode order, batch ids __cache, out results/raw_cache. Runner gained sweep options cache_prompt/ordered/tag/out_dir; stats.load_raw skips cached records. 4-step sanity check: cache_n 2605/2674 on step 1 (prefix reuse works). START
+- 2026-11-26 10:00 phase6_cache DONE (4 batches, 17:42-18:00, 0 failed)
+- 2026-11-26 10:04 phase6_cache RESULT: hit rate 92.8% (later steps 97.8%; reuse always stops 4 tokens short = Qwen3 empty think block); BASE prefill share 77%->23%; DRAFT-4 vs BASE W5 0.94x -> 1.10x per step and per episode (18/22 episodes faster); Amdahl 1.11 predicted; cache alone 3.36x. Draft context reused (spec/BASE prefill 1.11 vs 1.12). analysis/cache_followup.py, fig9, SUMMARY section, 14 new tests (152 pass). Article: article/article.md.
