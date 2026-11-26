@@ -1,4 +1,4 @@
-# Speculative Decoding Speeds Up Tool Calls. What About the Whole Agent?
+# Speculative Decoding Makes Tool Calls Faster. Agents Are a Different Story.
 
 Speculative decoding made structured outputs up to 1.7 times faster and long agent loops slower, until I turned on the prompt cache.
 
